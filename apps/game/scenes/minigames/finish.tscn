@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/finish.gd" id="1_finish_script"]
+[ext_resource type="Texture2D" path="res://assets/finish/castle_finish.png" id="2_castle_tex"]
+[ext_resource type="AudioStream" path="res://assets/sounds/victory.wav" id="3_victory_audio"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(64, 110)
+
+[node name="Finish" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_finish_script")
+
+[node name="CastleSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -87)
+texture = ExtResource("2_castle_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_victory_audio")
+bus = &"Master"
+
+[node name="CelebrationParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -70)
+emitting = false
+amount = 36
+one_shot = true
+explosiveness = 0.85
+lifetime = 1.8
+emission_shape = 1
+emission_sphere_radius = 25.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 320)
+initial_velocity_min = 140.0
+initial_velocity_max = 260.0
+scale_amount_min = 3.0
+scale_amount_max = 6.5
+color = Color(1, 0.86, 0.2, 1)

@@ -1,0 +1,204 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/victory_screen.gd" id="1_vic_script"]
+[ext_resource type="Texture2D" path="res://assets/finish/banner_you_win.png" id="2_banner_tex"]
+[ext_resource type="Texture2D" path="res://assets/character/idle.png" id="3_char_tex"]
+[ext_resource type="Texture2D" path="res://assets/coins/coin_1.png" id="4_coin_tex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Card"]
+bg_color = Color(0.99, 0.96, 0.89, 0.98)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 8
+border_color = Color(0.52, 0.30, 0.10, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_Stats"]
+bg_color = Color(0.95, 0.88, 0.74, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.68, 0.45, 0.18, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnReplay"]
+bg_color = Color(0.24, 0.72, 0.20, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.12, 0.44, 0.10, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_BtnHome"]
+bg_color = Color(0.95, 0.60, 0.10, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.58, 0.32, 0.04, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="VictoryScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 25
+visible = false
+script = ExtResource("1_vic_script")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.08, 0.14, 0.55)
+
+[node name="Card" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(460, 480)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -240.0
+offset_right = 230.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_Card")
+
+[node name="Margin" type="MarginContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BannerBox" type="CenterContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="Banner" type="TextureRect" parent="Card/Margin/VBox/BannerBox"]
+custom_minimum_size = Vector2(250, 88)
+layout_mode = 2
+texture = ExtResource("2_banner_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubtitleLabel" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38, 0.19, 0.04, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Amazing Adventure, Lumi!"
+horizontal_alignment = 1
+
+[node name="CharBox" type="CenterContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="CharacterIcon" type="TextureRect" parent="Card/Margin/VBox/CharBox"]
+custom_minimum_size = Vector2(72, 86)
+layout_mode = 2
+texture = ExtResource("3_char_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatsBox" type="PanelContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_Stats")
+
+[node name="HBox" type="HBoxContainer" parent="Card/Margin/VBox/StatsBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="CoinIcon" type="TextureRect" parent="Card/Margin/VBox/StatsBox/HBox"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("4_coin_tex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinStatsLabel" type="Label" parent="Card/Margin/VBox/StatsBox/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.14, 0.02, 1)
+theme_override_colors/font_outline_color = Color(1, 0.98, 0.90, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "COINS COLLECTED: 0 / 25"
+horizontal_alignment = 1
+
+[node name="NoteLabel" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.30, 0.12, 1)
+theme_override_font_sizes/font_size = 14
+text = "Great job! Every coin is a bonus!"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="ButtonBox" type="HBoxContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="BtnReplay" type="Button" parent="Card/Margin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.32, 0.06, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnReplay")
+text = "Play Again"
+
+[node name="BtnHome" type="Button" parent="Card/Margin/VBox/ButtonBox"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.42, 0.22, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_BtnHome")
+text = "Home"
+
+[node name="Confetti" type="CPUParticles2D" parent="."]
+position = Vector2(640, -10)
+emitting = false
+amount = 60
+lifetime = 2.5
+emission_shape = 3
+emission_rect_extents = Vector2(640, 5)
+direction = Vector2(0, 1)
+spread = 20.0
+gravity = Vector2(0, 260)
+initial_velocity_min = 100.0
+initial_velocity_max = 220.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+scale_amount_min = 4.0
+scale_amount_max = 8.0
+color = Color(1, 0.88, 0.25, 1)

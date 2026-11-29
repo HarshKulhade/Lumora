@@ -1,0 +1,134 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/start_screen.gd" id="1_start_script"]
+[ext_resource type="Texture2D" path="res://assets/background/sky_background.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://assets/platforms/island_medium.png" id="3_island_med"]
+[ext_resource type="Texture2D" path="res://assets/character/idle.png" id="4_lumi"]
+[ext_resource type="Texture2D" path="res://assets/decorations/bush_round.png" id="5_bush"]
+[ext_resource type="Texture2D" path="res://assets/platforms/island_small_1.png" id="6_island_sm"]
+[ext_resource type="Texture2D" path="res://assets/ui/banner_collect_coins.png" id="7_banner_subtitle"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_start.png" id="8_btn_start"]
+
+[node name="StartScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_start_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Decorations" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftIsland" type="TextureRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 460.0
+offset_right = 380.0
+offset_bottom = 600.0
+texture = ExtResource("3_island_med")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LumiCharacter" type="TextureRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 350.0
+offset_right = 305.0
+offset_bottom = 475.0
+pivot_offset = Vector2(55, 125)
+texture = ExtResource("4_lumi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IslandBush" type="TextureRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 430.0
+offset_right = 340.0
+offset_bottom = 485.0
+texture = ExtResource("5_bush")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightIsland" type="TextureRect" parent="Decorations"]
+layout_mode = 0
+offset_left = 940.0
+offset_top = 470.0
+offset_right = 1140.0
+offset_bottom = 590.0
+texture = ExtResource("6_island_sm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MainContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -240.0
+offset_right = 340.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.28, 1)
+theme_override_colors/font_shadow_color = Color(0.18, 0.08, 0.02, 0.6)
+theme_override_colors/font_outline_color = Color(0.32, 0.14, 0.04, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 54
+text = "Lumi's Little Adventure"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleContainer" type="CenterContainer" parent="MainContainer"]
+layout_mode = 2
+
+[node name="SubtitleBanner" type="TextureRect" parent="MainContainer/SubtitleContainer"]
+custom_minimum_size = Vector2(250, 64)
+layout_mode = 2
+texture = ExtResource("7_banner_subtitle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="MainContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="ButtonContainer" type="CenterContainer" parent="MainContainer"]
+layout_mode = 2
+
+[node name="StartButton" type="TextureButton" parent="MainContainer/ButtonContainer"]
+custom_minimum_size = Vector2(180, 66)
+layout_mode = 2
+pivot_offset = Vector2(90, 33)
+texture_normal = ExtResource("8_btn_start")
+ignore_texture_size = true
+stretch_mode = 5
