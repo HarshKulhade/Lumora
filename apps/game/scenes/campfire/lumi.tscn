@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://lumi_scene_01"]
+
+[ext_resource type="Script" path="res://scripts/lumi.gd" id="1_lumi"]
+[ext_resource type="Texture2D" path="res://assets/lumi/lumi_0_0.png" id="2_lumispr"]
+[ext_resource type="Texture2D" path="res://assets/env/light_glow.png" id="3_glow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 45.0
+
+[node name="Lumi" type="CharacterBody2D"]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_lumi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_lumispr")
+offset = Vector2(0, -45)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("CircleShape2D_body")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, -20)
+color = Color(1, 0.92, 0.55, 1)
+energy = 1.2
+texture = ExtResource("3_glow")
+texture_scale = 1.4
+
+[node name="SparkleParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -15)
+amount = 14
+lifetime = 1.4
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 12.0
+initial_velocity_max = 28.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.95, 0.65, 0.85)
+
+[node name="InteractArea" type="Area2D" parent="."]
+position = Vector2(0, -15)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("CircleShape2D_interact")

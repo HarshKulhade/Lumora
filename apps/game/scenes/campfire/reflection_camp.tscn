@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://bsvi38ldtldl0"]
+
+[ext_resource type="Script" uid="uid://cu3unqdx5aukp" path="res://scripts/reflection_camp.gd" id="1_camp"]
+[ext_resource type="Texture2D" uid="uid://bycbgbw70l4wi" path="res://assets/env/bg_clean.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://bsd4i7wrtkwvm" path="res://assets/env/light_glow.png" id="3_glow"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scenes/tent.tscn" id="5_tent"]
+[ext_resource type="Texture2D" uid="uid://djp4egfgwhpef" path="res://assets/env/stone_seat.png" id="6_stone"]
+[ext_resource type="PackedScene" path="res://scenes/camp_log.tscn" id="7_log"]
+[ext_resource type="PackedScene" path="res://scenes/campfire.tscn" id="8_fire"]
+[ext_resource type="PackedScene" path="res://scenes/camp_table.tscn" id="9_table"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="10_player"]
+[ext_resource type="PackedScene" path="res://scenes/lumi.tscn" id="11_lumi"]
+[ext_resource type="PackedScene" path="res://scenes/reflection_ui.tscn" id="12_ui"]
+[ext_resource type="AudioStream" uid="uid://cv8476uqrlk8k" path="res://audio/night_ambience.wav" id="13_night"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cliff"]
+size = Vector2(720, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tree_solid"]
+radius = 24.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rock_solid"]
+radius = 18.0
+height = 54.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_stone_seat_solid"]
+radius = 22.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_top"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bottom"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="ReflectionCamp" type="Node2D" unique_id=506419227]
+y_sort_enabled = true
+script = ExtResource("1_camp")
+
+[node name="BGSky" type="Sprite2D" parent="." unique_id=1264201584]
+z_index = -10
+position = Vector2(512, 285.5)
+texture = ExtResource("2_bg")
+
+[node name="FairyLights" type="Node2D" parent="." unique_id=1300135443]
+
+[node name="Light1" type="PointLight2D" parent="FairyLights" unique_id=1139524939]
+position = Vector2(690, 175)
+color = Color(1, 0.85, 0.45, 1)
+energy = 0.9
+texture = ExtResource("3_glow")
+
+[node name="Light2" type="PointLight2D" parent="FairyLights" unique_id=1632261282]
+position = Vector2(705, 160)
+color = Color(1, 0.85, 0.45, 1)
+energy = 0.9
+texture = ExtResource("3_glow")
+
+[node name="Light3" type="PointLight2D" parent="FairyLights" unique_id=2057465184]
+position = Vector2(735, 220)
+color = Color(1, 0.85, 0.45, 1)
+energy = 0.9
+texture = ExtResource("3_glow")
+
+[node name="Light4" type="PointLight2D" parent="FairyLights" unique_id=1410278652]
+position = Vector2(785, 265)
+color = Color(1, 0.85, 0.45, 1)
+energy = 0.9
+texture = ExtResource("3_glow")
+
+[node name="Light5" type="PointLight2D" parent="FairyLights" unique_id=1017800883]
+position = Vector2(840, 295)
+color = Color(1, 0.85, 0.45, 1)
+energy = 0.9
+texture = ExtResource("3_glow")
+
+[node name="Fireflies" type="CPUParticles2D" parent="." unique_id=979911104]
+position = Vector2(512, 380)
+amount = 24
+lifetime = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(400, 100)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, -5)
+initial_velocity_min = 6.0
+initial_velocity_max = 14.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color = Color(0.9, 1, 0.5, 0.75)
+
+[node name="Portal" parent="." unique_id=2026408643 instance=ExtResource("4_portal")]
+position = Vector2(122, 270)
+
+[node name="Tent" parent="." unique_id=274846803 instance=ExtResource("5_tent")]
+position = Vector2(880, 360)
+
+[node name="StoneSeat" type="Sprite2D" parent="." unique_id=345229729]
+position = Vector2(640, 360)
+texture = ExtResource("6_stone")
+offset = Vector2(0, -32.5)
+
+[node name="CampLog" parent="." unique_id=333835603 instance=ExtResource("7_log")]
+position = Vector2(370, 415)
+
+[node name="Campfire" parent="." unique_id=1923112752 instance=ExtResource("8_fire")]
+position = Vector2(512, 400)
+
+[node name="CampTable" parent="." unique_id=284374572 instance=ExtResource("9_table")]
+position = Vector2(640, 410)
+
+[node name="Player" parent="." unique_id=108414420 instance=ExtResource("10_player")]
+z_index = 1
+position = Vector2(378, 411)
+
+[node name="Lumi" parent="." unique_id=449931869 instance=ExtResource("11_lumi")]
+z_index = 1
+position = Vector2(305, 415)
+
+[node name="EnvironmentCollisions" type="StaticBody2D" parent="." unique_id=701842167]
+collision_mask = 0
+
+[node name="CliffEdge" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=706768806]
+position = Vector2(620, 360)
+shape = SubResource("RectangleShape2D_cliff")
+
+[node name="Tree1" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=1132622897]
+position = Vector2(745, 315)
+shape = SubResource("CircleShape2D_tree_solid")
+
+[node name="Tree2" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=1242674877]
+position = Vector2(965, 335)
+shape = SubResource("CircleShape2D_tree_solid")
+
+[node name="RockLeft" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=1588454365]
+position = Vector2(70, 390)
+shape = SubResource("CapsuleShape2D_rock_solid")
+
+[node name="StoneSeat" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=1654618803]
+position = Vector2(640, 350)
+shape = SubResource("CircleShape2D_stone_seat_solid")
+
+[node name="BoundaryTop" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=1177239707]
+position = Vector2(512, 305)
+shape = SubResource("WorldBoundaryShape2D_top")
+
+[node name="BoundaryBottom" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=965745247]
+position = Vector2(512, 530)
+shape = SubResource("WorldBoundaryShape2D_bottom")
+
+[node name="BoundaryLeft" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=126501038]
+position = Vector2(60, 400)
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="BoundaryRight" type="CollisionShape2D" parent="EnvironmentCollisions" unique_id=797888728]
+position = Vector2(975, 400)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=232054595]
+position = Vector2(512, 285.5)
+
+[node name="AudioNight" type="AudioStreamPlayer" parent="." unique_id=1116508103]
+stream = ExtResource("13_night")
+volume_db = -8.0
+autoplay = true
+
+[node name="UI" parent="." unique_id=1074302119 instance=ExtResource("12_ui")]
