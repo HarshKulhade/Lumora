@@ -1,37 +1,95 @@
+from typing import TypedDict
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from pydantic import BaseModel
+from langgraph.graph import StateGraph, START, END
 
-app = FastAPI(title="LUMORA AI Companion")
 
 
-def lumi_response(message: str):
-    message = message.lower()
+class LumiState(TypedDict):
+    user_message: str
+    lumi_response: str
+
+
+def lumi_brain(state: LumiState):
+    message = state["user_message"].lower()
 
     if "hello" in message or "hi" in message:
-        return "Hello! I'm Lumi. How are you feeling today?"
+        response = "Hello! I am Lumi. How are you today?"
+
     elif "sad" in message:
-        return "It's okay to feel low. I'm here to listen."
-    elif "stress" in message:
-        return "Take a deep breath. Let's take things slowly."
+        response = "I am here with you. Would you like to talk about it?"
+
     elif "happy" in message:
-        return "That's great! What made you happy today?"
+        response = "That is wonderful! Tell me what made you happy."
+
     else:
-        return "I'm listening. Tell me more."
+        response = "I am listening. Tell me more."
+
+    return {"lumi_response": response}
+
+
+graph_builder = StateGraph(LumiState)
+
+graph_builder.add_node("lumi_brain", lumi_brain)
+graph_builder.add_edge(START, "lumi_brain")
+graph_builder.add_edge("lumi_brain", END)
+
+lumi_graph = graph_builder.compile()
+
+
+
+app = FastAPI(title="LUMORA - Lumi AI")
+@app.get("/")
+def home():
+    return {
+        "project": "LUMORA",
+        "message": "Lumi AI Backend is running!",
+        "status": "Online"
+    }
+
+class ChatRequest(BaseModel):
+    message: str
+
+
+@app.post("/chat")
+def chat_with_lumi(request: ChatRequest):
+
+    result = lumi_graph.invoke({
+        "user_message": request.message,
+        "lumi_response": ""
+    })
+
+    return {
+        "user_message": request.message,
+        "lumi_response": result["lumi_response"]
+    }
 
 
 @app.websocket("/ws/lumi")
-async def chat_with_lumi(websocket: WebSocket):
+async def lumi_websocket(websocket: WebSocket):
+
     await websocket.accept()
+
+    print("Godot connected to Lumi!")
 
     try:
         while True:
-            message = await websocket.receive_text()
-            response = lumi_response(message)
-            await websocket.send_text(response)
+
+          
+            data = await websocket.receive_json()
+
+            user_message = data.get("message", "")
+
+            result = lumi_graph.invoke({
+                "user_message": user_message,
+                "lumi_response": ""
+            })
+
+        
+            await websocket.send_json({
+                "user_message": user_message,
+                "lumi_response": result["lumi_response"]
+            })
 
     except WebSocketDisconnect:
-        print("Lumi connection closed.")
-
-
-@app.get("/")
-def home():
-    return {"project": "LUMORA", "status": "Running"}
+        print("Godot disconnected from Lumi.")
