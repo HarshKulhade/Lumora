@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint.gd" id="1_cp_script"]
+[ext_resource type="Texture2D" path="res://assets/checkpoints/checkpoint_flag_inactive.png" id="2_flag_tex"]
+[ext_resource type="AudioStream" path="res://assets/sounds/checkpoint.wav" id="3_sound"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp"]
+size = Vector2(32, 72)
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_cp_script")
+
+[node name="FlagSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -36)
+texture = ExtResource("2_flag_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_cp")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, -32)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sound")
+max_distance = 800.0
+bus = &"Master"

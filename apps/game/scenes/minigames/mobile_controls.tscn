@@ -1,0 +1,66 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="1_mobile_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_left.png" id="2_btn_left"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_right.png" id="3_btn_right"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_jump.png" id="4_btn_jump"]
+
+[node name="MobileControls" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_mobile_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomLeft" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -115.0
+offset_right = 260.0
+offset_bottom = -15.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnLeft" type="TouchScreenButton" parent="Root/BottomLeft"]
+position = Vector2(0, 0)
+scale = Vector2(1.15, 1.15)
+texture_normal = ExtResource("2_btn_left")
+passby_press = true
+action = "move_left"
+
+[node name="BtnRight" type="TouchScreenButton" parent="Root/BottomLeft"]
+position = Vector2(105, 0)
+scale = Vector2(1.15, 1.15)
+texture_normal = ExtResource("3_btn_right")
+passby_press = true
+action = "move_right"
+
+[node name="BottomRight" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -115.0
+offset_right = -25.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnJump" type="TouchScreenButton" parent="Root/BottomRight"]
+position = Vector2(0, 0)
+scale = Vector2(1.15, 1.15)
+texture_normal = ExtResource("4_btn_jump")
+action = "jump"
