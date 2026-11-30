@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://ddlk60kaw6r4e"]
+
+[ext_resource type="Texture2D" uid="uid://brcjh1vcfbhrg" path="res://Assets/WhatsApp Image 2026-11-29 at 17.22.08.jpeg" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://b503b4n2xfet7" path="res://Assets/player_transparent.png" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://4phrbffh5bhq" path="res://player.gd" id="2_272bh"]
+[ext_resource type="PackedScene" uid="uid://drungrb8en7cp" path="res://lumi.tscn" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cv28hvvenu636" path="res://Assets/yashasvi_character_transparent.png" id="5_kek77"]
+[ext_resource type="Texture2D" uid="uid://nhhonam63xfu" path="res://Assets/lantern_transparent.png" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://c0a55om6v4mpi" path="res://area_2d.gd" id="8_4c57u"]
+[ext_resource type="Script" uid="uid://b2xccnt3tng8q" path="res://sprite_2d.gd" id="8_kek77"]
+[ext_resource type="Script" uid="uid://bw1tfxsfvn0fe" path="res://area_2d2.gd" id="9_kek77"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ql73s"]
+radius = 59.57
+
+[sub_resource type="Gradient" id="Gradient_272bh"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5vw27"]
+gradient = SubResource("Gradient_272bh")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v0s4m"]
+radius = 122.74
+
+[sub_resource type="GDScript" id="GDScript_5vw27"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kek77"]
+radius = 110.45361
+
+[node name="main" type="Node2D" unique_id=1815278764]
+
+[node name="environment" type="Node2D" parent="." unique_id=2110108347]
+rotation = 0.012490839
+
+[node name="Sprite2D" type="Sprite2D" parent="environment" unique_id=589880746]
+light_mask = 5
+position = Vector2(582.2016, 332.75397)
+rotation = -0.023245346
+scale = Vector2(0.7212424, 0.70012003)
+texture = ExtResource("1_h2yge")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1047300533 groups=["lumi", "player"]]
+position = Vector2(111, 66)
+script = ExtResource("2_272bh")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1558204162]
+position = Vector2(201.00003, 335)
+rotation = 0.01953307
+scale = Vector2(1.4083713, 1.1900079)
+texture = ExtResource("2_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=554787080]
+
+[node name="lumi" parent="player" unique_id=1529327062 instance=ExtResource("3_lquwl")]
+
+[node name="Sprite2D2" type="Sprite2D" parent="player/lumi" unique_id=1703768235]
+position = Vector2(83.499985, 282.7)
+scale = Vector2(0.12434893, 0.13710937)
+texture = ExtResource("5_kek77")
+
+[node name="Lantern1" type="Area2D" parent="." unique_id=105578610]
+
+[node name="Sprite2D" type="Sprite2D" parent="Lantern1" unique_id=669796489]
+position = Vector2(644, 417)
+rotation = -0.060971368
+scale = Vector2(0.14041945, 0.18561871)
+texture = ExtResource("6_7mycd")
+script = ExtResource("8_kek77")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lantern1/Sprite2D" unique_id=1302845887]
+position = Vector2(2940.6611, 162.79184)
+rotation = 0.051255096
+scale = Vector2(4.997272, 4.204925)
+skew = 0.02126348
+shape = SubResource("CircleShape2D_ql73s")
+
+[node name="PointLight2D" type="PointLight2D" parent="Lantern1" unique_id=2114641741]
+position = Vector2(1472, 638)
+rotation = -3.112273
+scale = Vector2(0.6865763, 0.8427902)
+energy = 1.51
+texture = SubResource("GradientTexture2D_5vw27")
+texture_scale = 2.19
+
+[node name="Area2D" type="Area2D" parent="Lantern1" unique_id=253064699]
+script = ExtResource("8_4c57u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lantern1/Area2D" unique_id=57684960]
+position = Vector2(1022, 436)
+shape = SubResource("CircleShape2D_v0s4m")
+
+[node name="Lantern2" type="Area2D" parent="." unique_id=1872045128]
+script = SubResource("GDScript_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Lantern2" unique_id=1159993869]
+position = Vector2(999.00006, 414)
+rotation = -0.060971368
+scale = Vector2(0.14041945, 0.18561871)
+texture = ExtResource("6_7mycd")
+script = ExtResource("8_kek77")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lantern2/Sprite2D" unique_id=811821766]
+position = Vector2(-2610.911, -93.5896)
+rotation = 0.051255096
+scale = Vector2(4.997272, 4.204925)
+skew = 0.02126348
+shape = SubResource("CircleShape2D_ql73s")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Lantern2" unique_id=1798652248]
+position = Vector2(521, 958)
+rotation = -3.112273
+scale = Vector2(0.6865763, 0.8427902)
+energy = 1.51
+texture = SubResource("GradientTexture2D_5vw27")
+texture_scale = 2.19
+
+[node name="Area2D" type="Area2D" parent="Lantern2" unique_id=775125512]
+script = ExtResource("9_kek77")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lantern2/Area2D" unique_id=1714041077]
+position = Vector2(685, 432)
+shape = SubResource("CircleShape2D_kek77")
+
+[connection signal="body_entered" from="Lantern1" to="Lantern1" method="_on_body_entered"]
+[connection signal="area_exited" from="Lantern1/Area2D" to="player" method="_on_area_2d_area_exited"]
+[connection signal="body_entered" from="Lantern1/Area2D" to="player" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Lantern2" to="Lantern2" method="_on_body_entered"]
+[connection signal="body_entered" from="Lantern2/Area2D" to="player" method="_on_area_2d_body_entered"]

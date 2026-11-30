@@ -1,0 +1,18 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1796033974
+area_2d2.gd::GDScript::3985412853266767978::1796027349::0::1::::<>Area2D<><>0<>0<><>::
+area_2d.gd::GDScript::6529438297239422926::1796027320::0::1::::<>Area2D<><>0<>0<><>::
+lumi.tscn::PackedScene::8394560879623461851::1795952920::0::1::::<><><>0<>0<><>::
+main.tscn::PackedScene::7393200595389210490::1796031009::0::1::::<><><>0<>0<><>::uid://brcjh1vcfbhrg::::res://Assets/WhatsApp Image 2026-11-29 at 17.22.08.jpeg<>uid://b503b4n2xfet7::::res://Assets/player_transparent.png<>uid://4phrbffh5bhq::::res://player.gd<>uid://drungrb8en7cp::::res://lumi.tscn<>uid://cv28hvvenu636::::res://Assets/yashasvi_character_transparent.png<>uid://nhhonam63xfu::::res://Assets/lantern_transparent.png<>uid://c0a55om6v4mpi::::res://area_2d.gd<>uid://b2xccnt3tng8q::::res://sprite_2d.gd<>uid://bw1tfxsfvn0fe::::res://area_2d2.gd
+player.gd::GDScript::2066897569744668482::1796027377::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.tscn::PackedScene::7024185295906170383::1795964803::0::1::::<><><>0<>0<><>::uid://2uyoqejtstvw::::res://Assets/WhatsApp Image 2026-11-29 at 16.16.36.jpeg
+sprite_2d.gd::GDScript::4329125869289630050::1796024908::0::1::::<>Node2D<><>0<>0<><>::
+::res://Assets/::1796030973
+lantern_transparent.png::CompressedTexture2D::927356315028203882::1795974092::1795974094::1::::<><><>0<>0<>5064ae46028c93f3bed0f0b06aa430f3<>res://.godot/imported/lantern_transparent.png-6abfa59fc85167e630acea9340606e1f.ctex::
+lumi_transparent.png::CompressedTexture2D::5515534458544094274::1795969399::1795969400::1::::<><><>0<>0<>6b27c4d1390a84d540fd4ca292bd9311<>res://.godot/imported/lumi_transparent.png-d458d20f76b551dc8ff410556268628a.ctex::
+player_transparent.png::CompressedTexture2D::4545398842794238446::1795969399::1795969399::1::::<><><>0<>0<>d886e3679683e0509261495a413513c0<>res://.godot/imported/player_transparent.png-f49a8e2ccd9bbde876eaa76ebf4278d8.ctex::
+WhatsApp Image 2026-11-29 at 16.15.20.jpeg::CompressedTexture2D::3025884007413518171::1795952744::1795952745::1::::<><><>0<>0<>1d58bfe7f614cf829f695a9b8d290d10<>res://.godot/imported/WhatsApp Image 2026-11-29 at 16.15.20.jpeg-3f097e1402307961c8d2498b93d13117.ctex::
+WhatsApp Image 2026-11-29 at 17.22.08.jpeg::CompressedTexture2D::3584320132685600572::1795953153::1795953154::1::::<><><>0<>0<>0a8e6172e769c0dcb5866a138ae4b937<>res://.godot/imported/WhatsApp Image 2026-11-29 at 17.22.08.jpeg-589a28f81922c3ed7dc91af15bf6e27c.ctex::
+yashasvi_character_transparent.png::CompressedTexture2D::6304562580094306435::1796030972::1796030973::1::::<><><>0<>0<>1db5eed5d11d5c27f9fd0c07500a45ef<>res://.godot/imported/yashasvi_character_transparent.png-af2a27636a6997613267c7a512e22600.ctex::
+::res://Scenes/::1795952426
+::res://Scripts/::1795952478

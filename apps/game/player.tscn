@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c7ctknin5l1nv"]
+
+[ext_resource type="Texture2D" uid="uid://2uyoqejtstvw" path="res://Assets/WhatsApp Image 2026-11-29 at 16.16.36.jpeg" id="2_i3pqv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v0s4m"]
+radius = 12.0
+
+[node name="player" type="CharacterBody2D" unique_id=585721266]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2103415069]
+texture = ExtResource("2_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=162941033]
+shape = SubResource("CircleShape2D_v0s4m")
